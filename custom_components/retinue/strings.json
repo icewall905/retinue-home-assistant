@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Retinue",
+        "data": {
+          "url": "Retinue base URL",
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to a Retinue server that supports streaming.",
+      "invalid_auth": "Retinue rejected this API key.",
+      "invalid_url": "Enter a valid HTTP or HTTPS base URL."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Conversation settings",
+        "data": {
+          "assistant_id": "Assistant",
+          "prefer_local": "Prefer Home Assistant intents",
+          "bridge_entities": "Share these Assist-exposed entity states"
+        },
+        "data_description": {
+          "bridge_entities": "Leave this empty to disable sharing. Retinue receives each selected entity’s state and area."
+        }
+      }
+    },
+    "error": {
+      "too_many_entities": "Select at most 256 entities."
+    }
+  }
+}
