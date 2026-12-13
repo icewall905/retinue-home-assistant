@@ -60,6 +60,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
                 "user_id": call.context.user_id,
                 "turn_id": str(uuid4()),
                 "assistant_id": entry.runtime_data.assistant_id,
+                "bridge_id": entry.entry_id if entry.options.get(CONF_BRIDGE_ENTITIES) else None,
             })
         except RetinueError as error:
             raise HomeAssistantError(str(error)) from None

@@ -82,7 +82,9 @@ Each configuration entry provides three entities:
   sends `text`, `turn_id`, `conversation_id`, `language`, `agent_id`,
   `assistant_id`, `device_id`, `satellite_id`, `area_id`, `user_id` and the last
   four user/assistant exchanges as `history` to `POST /v1/converse` with
-  `Accept: text/event-stream`.
+  `Accept: text/event-stream`. Entries that share states also send their
+  bridge ID. Progress deltas go through the normal Assist speech stream, so
+  playback can begin early with a streaming-capable TTS engine and satellite.
 - `binary_sensor.<assistant>_backend` — backend availability, independent of
   local intents. It is on while `GET /healthz` answers `{"status": "ok"}` and is
   polled every 30 seconds. It stays available when Retinue is down and reports
@@ -165,3 +167,34 @@ PY
 
 `.github/workflows/validate.yml` runs `hassfest` and the HACS action, and applies
 to the split repository, where `custom_components/` is at the root.
+
+### Assist Speaker ID
+
+When the Assist pipeline uses **Speech to text with speaker**, Retinue reads
+Assist Speaker ID's result for that utterance and forwards a recognized display
+name to the agent. The Retinue turn log shows the recognition status and, for
+a recognized speaker, their name and mapped Home Assistant person. Typed
+requests and plain speech-to-text work without this optional integration.
+Probable matches never become a person's identity.
+
+For private facts and personal reminders, link the enrolled voice to a Home
+Assistant person with a user account, and map that authenticated account to
+the existing Retinue person scope. The Assist request's authenticated account
+must agree with the recognition result. Reminders also require Retinue's
+existing scheduling permissions. Retinue does not replace the Assist account
+with an account inferred from the voice.
+
+Enroll and manage those voices in the Retinue console under **People › Voice
+ID**. It starts and stops a recording through the `speaker_id` services, so the
+satellite still speaks the guide that walks the person through it, and it lists
+each voice with its sample count and the Retinue person it maps to, so you can
+check the mapping there instead of on the Home Assistant device.
+
+### Animal sounds
+
+Ask a Retinue Assist satellite “What sounds does a dog make?”, “What does a
+giraffe sound like?” or “Play a dragon sound.” Retinue picks a bundled recording
+and the integration plays it on the satellite that heard the request. This
+works for household voices without a speaker profile and requires an Assist
+satellite that supports the Home Assistant Announce action. The recordings
+and their credits ship with Retinue under `/assets/animal-sounds/`.
